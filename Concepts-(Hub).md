@@ -1,3 +1,12 @@
+The simple ranger client comes with its set of limitations.
+
+Imagine a scenario where a service S needs to discover tens of other services. The traditional way to do this with ranger would be to create as many service finders. Causing...
+
+Having to write a tonne of boilerplate code to create said service finders
+Having to create as many connections to the data source from each of the finders.
+A strict binding to ZK, where ZK is the only data repository that could be used to contain node information.
+To help solve the above, a hub is introduced, which is a collection of service finders that can work atop any data source
+
 ## Service Finder Hub
 
 To create a service finder hub
