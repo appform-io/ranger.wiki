@@ -2,6 +2,8 @@ There is a sample ranger server included in the repository which in turn can dou
 
 A _RangerServerBundle_ has been introduced to act as a quick, easy-to-use, _dropwizard_ bundle to help set up any ranger hub. The two packaged servers are _zookeeper_ data server and _http_ data server. An _http_ data server could use the HTTP host and port of any other HTTP hub, making it possible to set up a tiered server, which will come in handy if you need to build a hub and spoke of servers across multiple availability zones. 
 
+## Configuration
+
 To start your own server using the _RangerServerBundle_ atop zookeeper, assumes you have an 
 
 - _AppConfiguration_ - Which is the base configuration to start your app. 
@@ -11,16 +13,6 @@ To start your own server using the _RangerServerBundle_ atop zookeeper, assumes 
   - _disablePushUpdaters_ - If you want to have watchers enabled or otherwise
   - _nodeRefreshTimeMs_ -  The refresh time to refresh the in-memory service registry
 
-To initialize the zookeeper bundle to your dropwizard application
-  
-```
-bootstrap.addBundle(new ZKServerBundle<AppConfiguration>() {
-            @Override
-            protected RangerConfiguration getRangerConfiguration(AppConfiguration configuration) {
-                return configuration.getRangerConfiguration();
-            }
-        });
-```
 
 To start your own server using the _RangerServerBundle_ atop an HTTP hub, assumes you have an
 
@@ -35,6 +27,19 @@ To start your own server using the _RangerServerBundle_ atop an HTTP hub, assume
       - _connectionTimeoutMs_   - Connection timeout in ms
       - _operationTimeoutMs_ - Operation timeout (read/write) in ms
 
+## Usage
+
+To initialize the zookeeper bundle to your dropwizard application
+  
+```
+bootstrap.addBundle(new ZKServerBundle<AppConfiguration>() {
+            @Override
+            protected RangerConfiguration getRangerConfiguration(AppConfiguration configuration) {
+                return configuration.getRangerConfiguration();
+            }
+        });
+```
+
 To initialize the HTTP server bundle to your dropwizard application
 
 ```
@@ -45,6 +50,8 @@ bootstrap.addBundle(new HttpServerBundle<AppConfiguration>() {
             }
         });
 ```
+
+## Resources
 
 Assuming you have the server running on test.ranger.com, you will have the following resources available
 
